@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>우리 집 월급 대시보드</title>
+<style>
+  :root {
+    --bg: #F6F5F1;
+    --surface: #FFFFFF;
+    --surface-2: #F0EFE9;
+    --ink: #1A1917;
+    --muted: #6E6B64;
+    --line: #E5E2D9;
+    --indigo: #4338CA;
+    --indigo-soft: #EEF2FF;
+    --green: #047857;
+    --green-soft: #ECFDF5;
+    --amber: #B45309;
+    --amber-soft: #FFFBEB;
+    --rose: #BE123C;
+    --shadow: 0 2px 10px rgba(26, 25, 23, 0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121210;
+      --surface: #1C1C19;
+      --surface-2: #252521;
+      --ink: #F3F2EE;
+      --muted: #A19D94;
+      --line: #2E2E29;
+      --indigo: #818CF8;
+      --indigo-soft: rgba(99, 102, 241, 0.16);
+      --green: #34D399;
+      --green-soft: rgba(16, 185, 129, 0.16);
+      --amber: #FBBF24;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --rose: #FB7185;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    line-height: 1.45;
+  }
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 16px 16px calc(36px + env(safe-area-inset-bottom));
+  }
+  .num { font-variant-numeric: tabular-nums; }
+
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .hero h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+  .hero-sub { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  .sync-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .salary-pill {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .sync-pill {
+    background: var(--green-soft);
+    color: var(--green);
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .refresh-btn {
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .season-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 14px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+  .season-btn {
+    flex: 0 0 auto;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--muted);
+    border-radius: 10px;
+    padding: 6px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .season-btn.active {
+    background: var(--indigo);
+    border-color: var(--indigo);
+    color: #fff;
+  }
+
+  .bar-track {
+    display: flex;
+    height: 14px;
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 14px 0 12px;
+    background: var(--surface-2);
+    gap: 2px;
+  }
+  .bar-seg { height: 100%; transition: width 0.25s ease; }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  @media (min-width: 680px) {
+    .summary-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  .kpi {
+    border-radius: 14px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+  }
+  .kpi.indigo { background: var(--indigo-soft); }
+  .kpi.green { background: var(--green-soft); }
+  .kpi.amber { background: var(--amber-soft); }
+  .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .kpi-val { font-size: 17px; font-weight: 800; margin-top: 2px; }
+  .kpi.indigo .kpi-val { color: var(--indigo); }
+  .kpi.green .kpi-val { color: var(--green); }
+  .kpi.amber .kpi-val { color: var(--amber); }
+
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 5px;
+    margin-bottom: 14px;
+  }
+  .tab-btn {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 9px 6px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .tab-btn.active { background: var(--ink); color: var(--bg); }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .cards-2 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  @media (min-width: 700px) {
+    .cards-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .card-title { font-size: 16px; font-weight: 800; margin: 0; }
+  .badge {
+    font-size: 12px; font-weight: 700;
+    padding: 4px 9px; border-radius: 999px;
+    background: var(--surface-2); color: var(--muted);
+  }
+  .badge.sync { background: var(--indigo-soft); color: var(--indigo); font-size: 10px; padding: 2px 6px; }
+
+  .meter-wrap { margin: 8px 0 12px; }
+  .meter-nums {
+    display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px;
+  }
+  .remain-big { font-size: 24px; font-weight: 800; }
+  .remain-big.over { color: var(--rose); }
+  .meter-bar { height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+  .meter-fill { height: 100%; background: var(--indigo); border-radius: 999px; transition: width 0.2s ease; }
+  .meter-fill.warn { background: var(--amber); }
+  .meter-fill.over { background: var(--rose); }
+
+  .quick-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .qbtn {
+    border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
+    border-radius: 10px; padding: 6px 10px; font-size: 12px; font-weight: 600;
+    cursor: pointer; font-family: inherit;
+  }
+  .add-form { display: flex; gap: 6px; margin-bottom: 10px; }
+  .add-form input {
+    min-width: 0; border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+    border-radius: 10px; padding: 8px 10px; font-size: 13px; font-family: inherit;
+  }
+  .add-form input.amt { width: 100px; flex: 0 0 auto; }
+  .add-form input.memo { flex: 1 1 auto; }
+  .add-btn {
+    border: 0; background: var(--indigo); color: #fff;
+    border-radius: 10px; padding: 0 13px; font-size: 13px; font-weight: 700;
+    cursor: pointer; flex: 0 0 auto; font-family: inherit;
+  }
+
+  .log-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .log-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13px; gap: 8px;
+  }
+  .log-item:last-child { border-bottom: 0; }
+  .log-meta { color: var(--muted); font-size: 11px; }
+  .del-btn { border: 0; background: transparent; color: var(--muted); font-size: 15px; cursor: pointer; padding: 2px 6px; }
+
+  .fixed-summary {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 8px; margin-bottom: 10px; font-size: 13px;
+  }
+  .fixed-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 6px; border-bottom: 1px solid var(--line); cursor: pointer; gap: 10px;
+  }
+  .fixed-item:last-child { border-bottom: 0; }
+  .fixed-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .chk {
+    width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--line);
+    display: flex; align-items: center; justify-content: center; font-size: 13px; flex: 0 0 auto;
+  }
+  .fixed-item.paid .chk { background: var(--green); border-color: var(--green); color: #fff; }
+  .fixed-item.paid .fixed-name { text-decoration: line-through; color: var(--muted); }
+  .fixed-name { font-size: 14px; font-weight: 600; }
+  .fixed-note { font-size: 12px; color: var(--muted); }
+  .fixed-amt { font-size: 14px; font-weight: 700; flex: 0 0 auto; }
+
+  .save-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 14px;
+  }
+  .save-row:last-child { border-bottom: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <h1>우리 집 월급 대시보드</h1>
+        <p class="hero-sub">자산싱크 연동 · 고정비는 한 통장에 · 유동비는 100만 원으로</p>
+      </div>
+      <div class="sync-row">
+        <span class="sync-pill" id="syncStatus">연동 대기</span>
+        <button class="refresh-btn" onclick="loadRemoteData()">↻ 새로고침</button>
+        <div class="salary-pill num">월급 6,769,000원</div>
+      </div>
+    </div>
+
+    <div class="season-row" id="seasonRow">
+      <button class="season-btn active" data-season="winter_odd">❄️ 겨울·홀수달 (기본)</button>
+      <button class="season-btn" data-season="winter_even">❄️ 겨울·짝수달</button>
+      <button class="season-btn" data-season="spring_fall">🌸 봄·가을</button>
+      <button class="season-btn" data-season="summer">☀️ 여름 (가게전기 60만)</button>
+    </div>
+
+    <div class="bar-track">
+      <div class="bar-seg" id="segFixed" style="background: var(--indigo);"></div>
+      <div class="bar-seg" id="segSave" style="background: var(--green);"></div>
+      <div class="bar-seg" id="segVar" style="background: var(--amber);"></div>
+    </div>
+
+    <div class="summary-grid">
+      <div class="kpi indigo">
+        <div class="kpi-label">1. 고정비 통장</div>
+        <div class="kpi-val num" id="kpiFixed">2,706,000원</div>
+      </div>
+      <div class="kpi green">
+        <div class="kpi-label">2. 선저축 · 투자</div>
+        <div class="kpi-val num" id="kpiSave">3,063,000원</div>
+      </div>
+      <div class="kpi amber">
+        <div class="kpi-label">3. 준호 유동비</div>
+        <div class="kpi-val num" id="kpiJunho">450,000원</div>
+      </div>
+      <div class="kpi amber">
+        <div class="kpi-label">4. 와이프 유동비</div>
+        <div class="kpi-val num" id="kpiWife">550,000원</div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="var">💳 유동비 현황</button>
+    <button class="tab-btn" data-tab="fixed">🔒 고정비 19건</button>
+    <button class="tab-btn" data-tab="save">💰 저축·이체</button>
+  </nav>
+
+  <section class="panel active" id="panel-var">
+    <div class="cards-2">
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">👨 준호 유동비</h2>
+          <span class="badge num">한도 450,000원</span>
+        </div>
+        <div class="meter-wrap">
+          <div class="meter-nums">
+            <span class="remain-big num" id="remain-junho">450,000원</span>
+            <span class="badge num" id="spent-junho">사용 0원</span>
+          </div>
+          <div class="meter-bar"><div class="meter-fill" id="fill-junho" style="width:0%"></div></div>
+        </div>
+        <div class="quick-row">
+          <button class="qbtn" onclick="addExpense('junho', 12000, '점심')">+점심 1.2만</button>
+          <button class="qbtn" onclick="addExpense('junho', 3500, '커피')">+커피 3,500</button>
+          <button class="qbtn" onclick="addExpense('junho', 4000, '출퇴근')">+출퇴근 4,000</button>
+        </div>
+        <form class="add-form" onsubmit="submitForm(event, 'junho')">
+          <input class="amt num" id="amt-junho" type="number" inputmode="numeric" placeholder="금액" required>
+          <input class="memo" id="memo-junho" type="text" placeholder="메모">
+          <button class="add-btn" type="submit">추가</button>
+        </form>
+        <ul class="log-list" id="logs-junho"></ul>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">👩 와이프 유동비</h2>
+          <span class="badge num">한도 550,000원</span>
+        </div>
+        <div class="meter-wrap">
+          <div class="meter-nums">
+            <span class="remain-big num" id="remain-wife">550,000원</span>
+            <span class="badge num" id="spent-wife">사용 0원</span>
+          </div>
+          <div class="meter-bar"><div class="meter-fill" id="fill-wife" style="width:0%"></div></div>
+        </div>
+        <div class="quick-row">
+          <button class="qbtn" onclick="addExpense('wife', 30000, '외식·배달')">+외식 3만</button>
+          <button class="qbtn" onclick="addExpense('wife', 20000, '마트·생필품')">+마트 2만</button>
+          <button class="qbtn" onclick="addExpense('wife', 10000, '병원·약국')">+병원 1만</button>
+        </div>
+        <form class="add-form" onsubmit="submitForm(event, 'wife')">
+          <input class="amt num" id="amt-wife" type="number" inputmode="numeric" placeholder="금액" required>
+          <input class="memo" id="memo-wife" type="text" placeholder="메모">
+          <button class="add-btn" type="submit">추가</button>
+        </form>
+        <ul class="log-list" id="logs-wife"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-fixed">
+    <div class="card">
+      <div class="fixed-summary">
+        <div><strong id="fixedProgress">0 / 19건 납부 완료</strong></div>
+        <div class="num" id="fixedRemain">남은 고정비 2,706,000원</div>
+      </div>
+      <div id="fixedList"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-save">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">💰 급여일(17~19일) 이체 가이드</h2>
+        <span class="badge num" id="saveTotalBadge">3,063,000원</span>
+      </div>
+      <div class="save-row">
+        <div><strong>주택청약 저축</strong><div class="fixed-note">기존 자동이체</div></div>
+        <div class="num"><strong>50,000원</strong></div>
+      </div>
+      <div class="save-row">
+        <div><strong>준호 토스증권 자동모으기</strong><div class="fixed-note">미국주식 5종목</div></div>
+        <div class="num"><strong>100,000원</strong></div>
+      </div>
+      <div class="save-row">
+        <div><strong>토스증권 자녀 적립</strong><div class="fixed-note">월 고정 적립</div></div>
+        <div class="num"><strong>60,000원</strong></div>
+      </div>
+      <div class="save-row">
+        <div><strong>순수 현금 저축 · 추가 투자</strong><div class="fixed-note">계절 변동분 제외 순저축</div></div>
+        <div class="num" style="color:var(--green)"><strong id="pureSaveAmt">2,853,000원</strong></div>
+      </div>
+      <div class="save-row">
+        <div><strong>유동비 체크카드 2장 이체</strong><div class="fixed-note">준호 45만 + 와이프 55만</div></div>
+        <div class="num"><strong>1,000,000원</strong></div>
+      </div>
+      <div class="save-row">
+        <div><strong>고정비 통장 잔류</strong><div class="fixed-note">월세·공과금·교육비·보험·통신</div></div>
+        <div class="num" id="remainFixedAmt"><strong>2,706,000원</strong></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const SALARY = 6769000;
+const LIMITS = { junho: 450000, wife: 550000 };
+
+const FIXED_BASE = [
+  { id: 'shop_rent', name: '가게 월세', note: '매월 1일경', base: 600000 },
+  { id: 'home_rent', name: '주거 월세', note: '매월 1일경', base: 450000 },
+  { id: 'shop_elec', name: '가게 전기세', note: '여름 약 60만', base: 300000, summer: 600000 },
+  { id: 'family_fund', name: '가족공금', note: '매월 25일경', base: 250000 },
+  { id: 'taekwondo', name: '태권도 교육비', note: '월 고정', base: 140000 },
+  { id: 'nunnopli', name: '눈높이 (한글)', note: '월 고정', base: 120000 },
+  { id: 'activity_fee', name: '자녀 특별활동비', note: '월 고정', base: 400000 },
+  { id: 'nh_life', name: '농협생명 보험', note: '매월 25일경', base: 101680 },
+  { id: 'home_water', name: '주거 물세·관리비', note: '홀수달 20일경만', base: 65000, winter_even: 0, summer: 0 },
+  { id: 'nhis', name: '국민건강보험 (2건)', note: '월초·월말', base: 64350 },
+  { id: 'shop_net', name: '가게 인터넷', note: '월 고정', base: 40000 },
+  { id: 'kt_junho', name: '준호 휴대폰 (KT)', note: '월 고정', base: 38190 },
+  { id: 'kt_wife', name: '와이프 휴대폰 (KT)', note: '월 고정', base: 38190 },
+  { id: 'skt_home', name: '집 인터넷 (SKT)', note: '매월 15일경', base: 34100 },
+  { id: 'claude_me', name: '개인 AI 구독', note: '월 고정', base: 30000 },
+  { id: 'samsung_ins', name: '삼성화재 장기보험 (2건)', note: '매월 23일경', base: 12509 },
+  { id: 'pickle_plus', name: '피클플러스 (2계정)', note: '월 고정', base: 11400 },
+  { id: 'kids_phone', name: '키즈폰 (알뜰폰)', note: '매월 21일경', base: 5890 },
+  { id: 'namuda', name: '모임 회비', note: '매월 1일', base: 5000 },
+];
+
+let remoteData = { updatedAt: '', syncedLogs: { junho: [], wife: [] }, fixedPaidIds: [] };
+let currentSeason = 'winter_odd';
+
+function fmt(n) { return Number(n).toLocaleString('ko-KR') + '원'; }
+// 합계는 천원 단위로 맞춰 보여 준다(확정 예산표도 천원 단위로 잡혀 있다)
+function fmtK(n) { return (Math.round(Number(n) / 1000) * 1000).toLocaleString('ko-KR') + '원'; }
+
+function getFixedAmount(item, season) {
+  if (season === 'winter_even' && item.winter_even !== undefined) return item.winter_even;
+  if (season === 'spring_fall' && item.spring_fall !== undefined) return item.spring_fall;
+  if (season === 'summer' && item.summer !== undefined) return item.summer;
+  return item.base;
+}
+
+function renderSummary() {
+  const fixedTotal = FIXED_BASE.reduce((s, it) => s + getFixedAmount(it, currentSeason), 0);
+  const saveTotal = SALARY - fixedTotal - 1000000;
+  const pureSave = saveTotal - 210000;
+
+  document.getElementById('kpiFixed').textContent = fmtK(fixedTotal);
+  document.getElementById('kpiSave').textContent = fmtK(saveTotal);
+  document.getElementById('saveTotalBadge').textContent = fmtK(saveTotal);
+  document.getElementById('pureSaveAmt').textContent = fmtK(pureSave);
+  document.getElementById('remainFixedAmt').innerHTML = '<strong>' + fmtK(fixedTotal) + '</strong>';
+
+  document.getElementById('segFixed').style.width = (fixedTotal / SALARY * 100).toFixed(1) + '%';
+  document.getElementById('segSave').style.width = (saveTotal / SALARY * 100).toFixed(1) + '%';
+  document.getElementById('segVar').style.width = (1000000 / SALARY * 100).toFixed(1) + '%';
+
+  document.querySelectorAll('.season-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.season === currentSeason);
+  });
+}
+
+function getLocalLogs(who) {
+  try { return JSON.parse(localStorage.getItem('web_logs_' + who) || '[]'); } catch (e) { return []; }
+}
+
+function getMergedLogs(who) {
+  const synced = (remoteData.syncedLogs && remoteData.syncedLogs[who]) || [];
+  const local = getLocalLogs(who);
+  return synced.concat(local);
+}
+
+function renderVar(who) {
+  const logs = getMergedLogs(who);
+  const spent = logs.reduce((s, x) => s + Number(x.amount || 0), 0);
+  const limit = LIMITS[who];
+  const remain = limit - spent;
+  const pct = Math.min(100, Math.round(spent / limit * 100));
+
+  const remainEl = document.getElementById('remain-' + who);
+  remainEl.textContent = fmt(remain);
+  remainEl.classList.toggle('over', remain < 0);
+  document.getElementById('spent-' + who).textContent = '사용 ' + fmt(spent);
+
+  const kpiEl = document.getElementById(who === 'junho' ? 'kpiJunho' : 'kpiWife');
+  kpiEl.textContent = fmt(remain) + ' 남음';
+
+  const fillEl = document.getElementById('fill-' + who);
+  fillEl.style.width = pct + '%';
+  fillEl.classList.remove('warn', 'over');
+  if (remain < 0) fillEl.classList.add('over');
+  else if (pct >= 80) fillEl.classList.add('warn');
+
+  const ul = document.getElementById('logs-' + who);
+  ul.innerHTML = '';
+  if (logs.length === 0) {
+    ul.innerHTML = '<li class="log-item"><span class="log-meta">아직 기록된 지출이 없어요</span></li>';
+    return;
+  }
+  const syncedCount = ((remoteData.syncedLogs && remoteData.syncedLogs[who]) || []).length;
+  logs.slice().reverse().forEach((item, idxRev) => {
+    const realIdx = logs.length - 1 - idxRev;
+    const isSynced = !!item.synced;
+    const localIdx = realIdx - syncedCount;
+    const li = document.createElement('li');
+    li.className = 'log-item';
+    li.innerHTML = `
+      <div>
+        <div>${escapeHtml(item.memo || '지출')} ${isSynced ? '<span class="badge sync">자동연동</span>' : ''}</div>
+        <div class="log-meta">${escapeHtml(item.date || '')}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:4px;">
+        <span class="num"><strong>-${fmt(item.amount)}</strong></span>
+        ${isSynced ? '' : `<button class="del-btn" onclick="delExpense('${who}', ${localIdx})">×</button>`}
+      </div>
+    `;
+    ul.appendChild(li);
+  });
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function addExpense(who, amount, memo) {
+  const amt = Math.round(Number(amount));
+  if (!amt || amt <= 0) return;
+  const logs = getLocalLogs(who);
+  const now = new Date();
+  const dateStr = (now.getMonth() + 1) + '/' + now.getDate() + ' ' +
+    String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+  logs.push({ amount: amt, memo: memo || '직접입력', date: dateStr });
+  localStorage.setItem('web_logs_' + who, JSON.stringify(logs));
+  renderVar(who);
+}
+
+function submitForm(e, who) {
+  e.preventDefault();
+  const amtEl = document.getElementById('amt-' + who);
+  const memoEl = document.getElementById('memo-' + who);
+  addExpense(who, amtEl.value, memoEl.value.trim());
+  amtEl.value = ''; memoEl.value = '';
+}
+
+function delExpense(who, localIdx) {
+  const logs = getLocalLogs(who);
+  logs.splice(localIdx, 1);
+  localStorage.setItem('web_logs_' + who, JSON.stringify(logs));
+  renderVar(who);
+}
+
+function isFixedPaid(id) {
+  if ((remoteData.fixedPaidIds || []).includes(id)) return true;
+  return localStorage.getItem('web_fixed_' + id) === '1';
+}
+
+function toggleFixed(id) {
+  const next = isFixedPaid(id) ? '0' : '1';
+  localStorage.setItem('web_fixed_' + id, next);
+  renderFixed();
+}
+
+function renderFixed() {
+  const listEl = document.getElementById('fixedList');
+  listEl.innerHTML = '';
+  let paidCount = 0; let remainAmt = 0;
+  FIXED_BASE.forEach(item => {
+    const amt = getFixedAmount(item, currentSeason);
+    const paid = isFixedPaid(item.id);
+    if (paid) paidCount++; else remainAmt += amt;
+    const row = document.createElement('div');
+    row.className = 'fixed-item' + (paid ? ' paid' : '');
+    row.onclick = () => toggleFixed(item.id);
+    row.innerHTML = `
+      <div class="fixed-left">
+        <div class="chk">${paid ? '✓' : ''}</div>
+        <div>
+          <div class="fixed-name">${item.name}</div>
+          <div class="fixed-note">${item.note}</div>
+        </div>
+      </div>
+      <div class="fixed-amt num">${fmt(amt)}</div>
+    `;
+    listEl.appendChild(row);
+  });
+  document.getElementById('fixedProgress').textContent = `${paidCount} / ${FIXED_BASE.length}건 납부 완료`;
+  document.getElementById('fixedRemain').textContent = `남은 고정비 ${fmtK(remainAmt)}`;
+}
+
+async function loadRemoteData() {
+  const statusEl = document.getElementById('syncStatus');
+  statusEl.textContent = '불러오는 중...';
+  try {
+    const res = await fetch('./data.json?t=' + Date.now());
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    remoteData = await res.json();
+    if (remoteData.season) currentSeason = remoteData.season;
+    statusEl.textContent = (remoteData.updatedAt || '방금') + ' 기준';
+  } catch (e) {
+    statusEl.textContent = '오프라인 모드';
+  }
+  renderSummary();
+  renderVar('junho');
+  renderVar('wife');
+  renderFixed();
+}
+
+document.querySelectorAll('.season-btn').forEach(btn => {
+  btn.onclick = () => {
+    currentSeason = btn.dataset.season;
+    renderSummary();
+    renderFixed();
+  };
+});
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.onclick = () => {
+    const t = btn.dataset.tab;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + t));
+  };
+});
+
+loadRemoteData();
+</script>
+</body>
+</html>
