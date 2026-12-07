@@ -315,11 +315,11 @@
     <div class="summary-grid">
       <div class="kpi indigo">
         <div class="kpi-label">1. 고정비 통장</div>
-        <div class="kpi-val num" id="kpiFixed">2,634,000원</div>
+        <div class="kpi-val num" id="kpiFixed">2,724,000원</div>
       </div>
       <div class="kpi green">
         <div class="kpi-label">2. 선저축 · 투자</div>
-        <div class="kpi-val num" id="kpiSave">3,135,000원</div>
+        <div class="kpi-val num" id="kpiSave">3,045,000원</div>
       </div>
       <div class="kpi amber">
         <div class="kpi-label">3. 준호 유동비</div>
@@ -334,7 +334,7 @@
 
   <nav class="tabs">
     <button class="tab-btn active" data-tab="var">💳 유동비 현황</button>
-    <button class="tab-btn" data-tab="fixed">🔒 고정비 23건</button>
+    <button class="tab-btn" data-tab="fixed">🔒 고정비 24건</button>
     <button class="tab-btn" data-tab="save">💰 저축·이체</button>
   </nav>
 
@@ -395,8 +395,8 @@
   <section class="panel" id="panel-fixed">
     <div class="card">
       <div class="fixed-summary">
-        <div><strong id="fixedProgress">0 / 23건 납부 완료</strong></div>
-        <div class="num" id="fixedRemain">남은 고정비 2,634,000원</div>
+        <div><strong id="fixedProgress">0 / 24건 납부 완료</strong></div>
+        <div class="num" id="fixedRemain">남은 고정비 2,724,000원</div>
       </div>
       <div id="fixedList"></div>
     </div>
@@ -406,7 +406,7 @@
     <div class="card">
       <div class="card-head">
         <h2 class="card-title">💰 급여일(17~19일) 이체 가이드</h2>
-        <span class="badge num" id="saveTotalBadge">3,135,000원</span>
+        <span class="badge num" id="saveTotalBadge">3,045,000원</span>
       </div>
       <div class="save-row">
         <div><strong>주택청약 저축</strong><div class="fixed-note">기존 자동이체</div></div>
@@ -422,7 +422,7 @@
       </div>
       <div class="save-row">
         <div><strong>순수 현금 저축 · 추가 투자</strong><div class="fixed-note">계절 변동분 제외 순저축</div></div>
-        <div class="num" style="color:var(--green)"><strong id="pureSaveAmt">2,925,000원</strong></div>
+        <div class="num" style="color:var(--green)"><strong id="pureSaveAmt">2,835,000원</strong></div>
       </div>
       <div class="save-row">
         <div><strong>유동비 체크카드 2장 이체</strong><div class="fixed-note">준호 45만 + 와이프 55만</div></div>
@@ -430,7 +430,7 @@
       </div>
       <div class="save-row">
         <div><strong>고정비 통장 잔류</strong><div class="fixed-note">월세·공과금·교육비·보험·통신</div></div>
-        <div class="num" id="remainFixedAmt"><strong>2,634,000원</strong></div>
+        <div class="num" id="remainFixedAmt"><strong>2,724,000원</strong></div>
       </div>
     </div>
   </section>
@@ -455,6 +455,7 @@ const FIXED_BASE = [
   { id: 'home_elec', name: '집 전기요금 (한전)', note: '와이프 납부', base: 58350 },
   { id: 'home_gas', name: '집 도시가스 (귀뚜라미)', note: '와이프 납부', base: 22350 },
   { id: 'nhis', name: '국민건강보험 (2건)', note: '월초·월말', base: 64350 },
+  { id: 'wife_nhis', name: '와이프 건강보험', note: '월 고정', base: 90000 },
   { id: 'shop_net', name: '가게 인터넷', note: '월 고정', base: 40000 },
   { id: 'kt_junho', name: '준호 휴대폰 (KT)', note: '월 고정', base: 38190 },
   { id: 'kt_wife', name: '와이프 휴대폰 (KT)', note: '월 고정', base: 38190 },
