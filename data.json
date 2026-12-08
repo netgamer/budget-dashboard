@@ -1,26 +1,67 @@
 {
-  "updatedAt": "2026-12-07 21:35",
-  "cycleLabel": "2026년 12월 사이클",
-  "salary": 6769000,
-  "season": "winter_odd",
-  "fixedDeposit": 3000000,
-  "limits": {
-    "junho": 500000,
-    "family": 550000,
-    "wife": 500000,
-    "wifeSaving": 500000
-  },
-  "syncedLogs": {
-    "junho": [
-      { "amount": 1600, "memo": "코레일유통 수원역", "date": "12/07 07:07", "synced": true },
-      { "amount": 1000, "memo": "로로2", "date": "12/07 07:09", "synced": true },
-      { "amount": 7700, "memo": "롯데리아 화서점", "date": "12/07 11:48", "synced": true }
-    ],
-    "family": [
-      { "amount": 120400, "memo": "롯데마트 금천점 (장난감·식료품)", "date": "12/06 12:05", "synced": true },
-      { "amount": 36000, "memo": "롯데시네마 은평", "date": "12/06 14:15", "synced": true }
-    ],
-    "wife": []
-  },
-  "fixedPaidIds": []
+ "updatedAt": "2026-12-08 13:55",
+ "cycleLabel": "2026년 12월 사이클",
+ "salary": 6769000,
+ "season": "winter_odd",
+ "fixedDeposit": 3000000,
+ "limits": {
+  "junho": 500000,
+  "family": 550000,
+  "wife": 500000,
+  "wifeSaving": 500000
+ },
+ "syncedLogs": {
+  "junho": [
+   {
+    "amount": 1600,
+    "memo": "코레일유통 수원역",
+    "date": "12/07 07:07",
+    "synced": true
+   },
+   {
+    "amount": 1000,
+    "memo": "로로2",
+    "date": "12/07 07:09",
+    "synced": true
+   },
+   {
+    "amount": 7700,
+    "memo": "롯데리아 화서점",
+    "date": "12/07 11:48",
+    "synced": true
+   },
+   {
+    "amount": 1600,
+    "memo": "코레일유통 수원역",
+    "date": "12/08 08:24",
+    "synced": true
+   },
+   {
+    "amount": 40827,
+    "memo": "이치하치(고등점) · 페이스페이",
+    "date": "12/08 12:12",
+    "synced": true
+   }
+  ],
+  "family": [
+   {
+    "amount": 120400,
+    "memo": "롯데마트 금천점 (장난감·식료품)",
+    "date": "12/06 12:05",
+    "synced": true
+   },
+   {
+    "amount": 36000,
+    "memo": "롯데시네마 은평",
+    "date": "12/06 14:15",
+    "synced": true
+   }
+  ],
+  "wife": []
+ },
+ "fixedPaidIds": [
+  "shop_rent",
+  "home_rent",
+  "namuda"
+ ]
 }
