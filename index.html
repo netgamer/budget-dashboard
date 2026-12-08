@@ -325,6 +325,7 @@
     .head { flex-wrap: wrap; }
     .head-right { width: 100%; justify-content: space-between; }
     .status { align-items: flex-start; }
+    .tile-sub { white-space: normal; overflow: visible; line-height: 1.28; word-break: keep-all; }
     .sheet-card { width: 100%; max-height: 92%; }
     .foot { height: 84px; }
     .winter { height: 92px; }
@@ -763,14 +764,14 @@ function renderTiles() {
   const ft = fixedTotal();
   const paid = fixedPaidCount();
   set('tvFixed', fmtK(fixedRemain()));
-  set('tsFixed', `통장 ${manwon(FIXED_DEPOSIT)} 입금 · ${paid}/${FIXED_BASE.length}건 완료`);
+  set('tsFixed', `통장 ${manwon(FIXED_DEPOSIT)} 입금 · ${paid}/${FIXED_BASE.length}건`);
   document.getElementById('tbFixed').style.width = Math.round(paid / FIXED_BASE.length * 100) + '%';
 
   // 5) 선저축 · 투자
   const sv = saveTotal();
   const totalSave = totalSaveTotal();
   set('tvSave', fmtK(totalSave));
-  set('tsSave', `본통장 ${fmtK(sv)} + 와이프 ${manwon(WIFE_SAVING)}`);
+  set('tsSave', `본통장 ${fmtK(sv)} + 와이프 저축 ${manwon(WIFE_SAVING)}`);
   document.getElementById('tbSave').style.width = Math.round(totalSave / SALARY * 100) + '%';
 
   // 6) 월급 배분 바 + 최근 지출 2건
