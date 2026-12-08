@@ -3,9 +3,12 @@
   "cycleLabel": "2026년 12월 사이클",
   "salary": 6769000,
   "season": "winter_odd",
+  "fixedDeposit": 3000000,
   "limits": {
-    "junho": 450000,
-    "wife": 550000
+    "junho": 500000,
+    "family": 550000,
+    "wife": 500000,
+    "wifeSaving": 500000
   },
   "syncedLogs": {
     "junho": [
@@ -13,10 +16,11 @@
       { "amount": 1000, "memo": "로로2", "date": "12/07 07:09", "synced": true },
       { "amount": 7700, "memo": "롯데리아 화서점", "date": "12/07 11:48", "synced": true }
     ],
-    "wife": [
+    "family": [
       { "amount": 120400, "memo": "롯데마트 금천점 (장난감·식료품)", "date": "12/06 12:05", "synced": true },
       { "amount": 36000, "memo": "롯데시네마 은평", "date": "12/06 14:15", "synced": true }
-    ]
+    ],
+    "wife": []
   },
   "fixedPaidIds": []
 }
