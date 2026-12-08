@@ -122,25 +122,22 @@
   }
   .tile {
     position: relative; display: flex; flex-direction: column; align-items: stretch;
-    min-height: 0; padding: clamp(21px, 3vh, 29px) clamp(15px, 2.3vh, 24px) clamp(15px, 2.3vh, 24px);
+    min-height: 0; padding: clamp(15px, 2.3vh, 24px);
     border-radius: var(--r); border: 1px solid var(--line);
-    /* 상단은 살짝 푸른 유리빛, 아래로 갈수록 맑은 유리 — 눈이 하얗게 도드라지도록 */
-    background: linear-gradient(172deg, rgba(220,237,253,0.96) 0%, rgba(247,252,255,0.94) 27%, rgba(252,254,255,0.92) 100%);
+    background: linear-gradient(158deg, rgba(255,255,255,0.84) 0%, rgba(243,249,255,0.64) 100%);
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), var(--shadow);
     backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
     text-align: left; cursor: pointer; touch-action: manipulation;
     color: inherit; overflow: hidden;
   }
-  .tile:active { transform: scale(0.995); background: linear-gradient(172deg, rgba(224,240,254,0.97) 0%, rgba(250,253,255,0.95) 27%, rgba(255,255,255,0.94) 100%); }
-  /* 카드 맨 위 테두리를 따라 소복하게 내려앉은 눈 — 왼쪽에 도톰하고 오른쪽으로 얇어지는 눈둑 */
+  .tile:active { transform: scale(0.995); background: rgba(255, 255, 255, 0.86); }
+  /* 카드 상단에 소복이 쌓인 눈 */
   .tile::before {
-    content: ""; position: absolute; left: 0; right: 0; top: 0;
-    height: clamp(20px, 3vh, 26px);
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 26' preserveAspectRatio='none'><defs><linearGradient id='snow' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23FFFFFF'/><stop offset='0.58' stop-color='%23FFFFFF'/><stop offset='1' stop-color='%23EAF4FE'/></linearGradient></defs><path d='M0 0h120v3C115 3 115 5 110 5C104 5 104 7 98 7C92 7 92 8 86 8C80 8 80 10 74 10C70 10 70 9 66 9C61 9 61 12 56 12C51 12 51 14 46 14C41 14 41 13 36 13C31 13 31 16 26 16C21 16 21 19 16 19C12 19 12 20 8 20C4 20 4 22 0 22Z' fill='url(%23snow)'/></svg>");
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: clamp(16px, 2.4vh, 24px);
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'><path d='M0 0h400v8c-42 10-76 2-116 9-38 6-70 13-108 6C137 16 100 23 66 18 42 15 20 20 0 26Z' fill='white'/></svg>");
     background-size: 100% 100%; background-repeat: no-repeat;
-    border-radius: var(--r) var(--r) 0 0;
-    pointer-events: none;
-    filter: blur(0.5px) drop-shadow(0 3px 6px rgba(96, 130, 173, 0.14));
+    border-radius: var(--r) var(--r) 0 0; opacity: 0.95; pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(120, 150, 190, 0.10));
   }
   .tile-top { display: flex; align-items: flex-start; justify-content: space-between; }
   .icon {
@@ -305,7 +302,7 @@
 
   /* ── 모니터 모드 ───────────────────────── */
   body.monitor .app { max-width: none; padding: clamp(10px, 1.8vh, 20px) clamp(12px, 2vw, 22px); gap: clamp(8px, 1.2vh, 14px); }
-  body.monitor .tile { padding: clamp(19px, 2.7vh, 26px) clamp(13px, 2vh, 20px) clamp(13px, 2vh, 20px); background: linear-gradient(172deg, rgba(220,237,253,0.96) 0%, rgba(247,252,255,0.95) 27%, rgba(252,254,255,0.92) 100%); }
+  body.monitor .tile { padding: clamp(13px, 2vh, 20px); background: linear-gradient(158deg, rgba(255,255,255,0.88) 0%, rgba(244,250,255,0.70) 100%); }
   body.monitor .tile-value { font-size: clamp(26px, 4.6vh, 42px); }
   body.monitor .tile-title { font-size: clamp(15px, 2vh, 18px); }
   body.monitor .tile-sub { font-size: clamp(12px, 1.55vh, 14px); }
