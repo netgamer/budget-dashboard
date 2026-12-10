@@ -1,1 +1,147 @@
-{"updatedAt":"2026-12-09 21:35","cycleLabel":"2026년 12월 사이클","salary":6769000,"season":"winter_odd","fixedDeposit":3000000,"limits":{"junho":500000,"family":550000,"wife":500000,"wifeSaving":500000},"syncedLogs":{"junho":[{"amount":1600,"memo":"코레일유통 수원역","date":"12/07 07:07","synced":true},{"amount":1000,"memo":"로로2","date":"12/07 07:09","synced":true},{"amount":7700,"memo":"롯데리아 화서점","date":"12/07 11:48","synced":true},{"amount":1600,"memo":"코레일유통 수원역","date":"12/08 08:24","synced":true},{"amount":40827,"memo":"이치하치(고등점) · 페이스페이","date":"12/08 12:12","synced":true},{"amount":10000,"memo":"꽃 (현금 · 와이프)","title":"꽃 (현금 · 와이프)","note":"현금 지출","date":"12/08 17:59","synced":true},{"amount":1600,"memo":"코레일유통 수원역","date":"12/09 08:20","synced":true},{"amount":11900,"memo":"덮밥장사장고등점","date":"12/09 11:40","synced":true},{"amount":10600,"memo":"사회적협동조합플러스","date":"12/09 12:27","synced":true}],"family":[{"amount":120400,"memo":"롯데마트 금천점 (장난감·식료품)","date":"12/06 12:05","synced":true},{"amount":36000,"memo":"롯데시네마 은평","date":"12/06 14:15","synced":true},{"amount":10000,"memo":"장옥예(조이폰액세서) · 휴대폰 액세서리","date":"12/08 16:42","synced":true},{"amount":15000,"memo":"다이소 화서사거리점 · 생활용품","date":"12/09 17:25","synced":true},{"amount":88500,"memo":"삼대갈비 화서점 · 외식","date":"12/09 21:26","synced":true}],"wife":[]},"fixedPaidIds":["shop_rent","home_rent","namuda"]}
+{
+ "updatedAt": "2026-12-10 21:35",
+ "cycleLabel": "2026년 12월 사이클",
+ "salary": 6769000,
+ "season": "winter_odd",
+ "fixedDeposit": 3000000,
+ "limits": {
+  "junho": 500000,
+  "family": 550000,
+  "wife": 500000,
+  "wifeSaving": 500000
+ },
+ "syncedLogs": {
+  "junho": [
+   {
+    "amount": 1600,
+    "memo": "코레일유통 수원역",
+    "date": "12/07 07:07",
+    "synced": true
+   },
+   {
+    "amount": 1000,
+    "memo": "로로2",
+    "date": "12/07 07:09",
+    "synced": true
+   },
+   {
+    "amount": 7700,
+    "memo": "롯데리아 화서점",
+    "date": "12/07 11:48",
+    "synced": true
+   },
+   {
+    "amount": 1600,
+    "memo": "코레일유통 수원역",
+    "date": "12/08 08:24",
+    "synced": true
+   },
+   {
+    "amount": 40827,
+    "memo": "이치하치(고등점) · 페이스페이",
+    "date": "12/08 12:12",
+    "synced": true
+   },
+   {
+    "amount": 10000,
+    "memo": "꽃 (현금 · 와이프)",
+    "title": "꽃 (현금 · 와이프)",
+    "note": "현금 지출",
+    "date": "12/08 17:59",
+    "synced": true
+   },
+   {
+    "amount": 1600,
+    "memo": "코레일유통 수원역",
+    "date": "12/09 08:20",
+    "synced": true
+   },
+   {
+    "amount": 11900,
+    "memo": "덮밥장사장고등점",
+    "date": "12/09 11:40",
+    "synced": true
+   },
+   {
+    "amount": 10600,
+    "memo": "사회적협동조합플러스",
+    "date": "12/09 12:27",
+    "synced": true
+   },
+   {
+    "amount": 1600,
+    "memo": "코레일유통 수원역",
+    "date": "12/10 08:14",
+    "synced": true
+   },
+   {
+    "amount": 22000,
+    "memo": "형제반점 (점심)",
+    "date": "12/10 12:07",
+    "synced": true
+   },
+   {
+    "amount": 11100,
+    "memo": "사회적협동조합플러스",
+    "date": "12/10 15:40",
+    "synced": true
+   }
+  ],
+  "family": [
+   {
+    "amount": 120400,
+    "memo": "롯데마트 금천점 (장난감·식료품)",
+    "date": "12/06 12:05",
+    "synced": true
+   },
+   {
+    "amount": 36000,
+    "memo": "롯데시네마 은평",
+    "date": "12/06 14:15",
+    "synced": true
+   },
+   {
+    "amount": 10000,
+    "memo": "장옥예(조이폰액세서) · 휴대폰 액세서리",
+    "date": "12/08 16:42",
+    "synced": true
+   },
+   {
+    "amount": 15000,
+    "memo": "다이소 화서사거리점 · 생활용품",
+    "date": "12/09 17:25",
+    "synced": true
+   },
+   {
+    "amount": 88500,
+    "memo": "삼대갈비 화서점 · 외식",
+    "date": "12/09 21:26",
+    "synced": true
+   },
+   {
+    "amount": 30000,
+    "memo": "주식회사 앨리스 · 업종 미상",
+    "date": "12/09 21:57",
+    "synced": true
+   },
+   {
+    "amount": 2000,
+    "memo": "주식회사 앨리스 · 업종 미상",
+    "date": "12/09 23:13",
+    "synced": true
+   },
+   {
+    "amount": 7907,
+    "memo": "스카이(SKY)마트24 · 페이스페이",
+    "date": "12/10 18:39",
+    "synced": true
+   }
+  ],
+  "wife": []
+ },
+ "fixedPaidIds": [
+  "shop_rent",
+  "home_rent",
+  "namuda"
+ ]
+}
