@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-11 21:50",
+ "updatedAt": "2026-12-11 21:49",
  "cycleLabel": "2026년 12월 사이클",
  "salary": 6769000,
  "season": "winter_odd",
@@ -135,12 +135,6 @@
     "synced": true
    },
    {
-    "amount": 16000,
-    "memo": "구글플레이 Suno Pro · 고정지출 모임카드 · 개인 AI 구독(2027-01-11 갱신)",
-    "date": "12/11 17:35",
-    "synced": true
-   },
-   {
     "amount": 5080,
     "memo": "신한카드 미포착 승인 2건 (가맹점 미상) · 누적 3,084,800→3,086,490 / 3,099,490→3,102,880 차이",
     "date": "12/11",
@@ -190,7 +184,8 @@
  "fixedPaidIds": [
   "shop_rent",
   "home_rent",
-  "namuda"
+  "namuda",
+  "suno_pro"
  ],
  "fixedAutoPay": {
   "label": "토스 고정지출 계좌",
@@ -207,6 +202,7 @@
    "nh_life",
    "skt_home",
    "claude_me",
+   "suno_pro",
    "samsung_ins",
    "pickle_plus",
    "kids_phone",
@@ -217,6 +213,6 @@
    "amount": 50000,
    "day": 15
   },
-  "note": "고정비 24건 중 14건 자동이체·요금납부 등록 완료. 나머지 10건은 미등록. 12/11 17:35 Suno Pro 16,000원 출금 후 잔액."
+  "note": "고정비 25건 중 15건 자동이체·요금납부 등록 완료. 나머지 10건은 미등록. 12/11 17:35 Suno Pro 16,000원 출금 후 잔액."
  }
 }
