@@ -288,6 +288,10 @@
   .s-fixed-row .info { min-width: 0; flex: 1; }
   .s-fixed-row .nm { font-size: 14.5px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .s-fixed-row .meta { font-size: 11.5px; color: var(--muted-2); font-weight: 600; }
+  .s-fixed-row .ap {
+    display: inline-block; margin-right: 4px; padding: 1px 6px; border-radius: 6px;
+    background: var(--green-soft); color: var(--green); font-size: 10px; font-weight: 800; letter-spacing: -0.01em;
+  }
   .s-fixed-row .amt { font-size: 14.5px; font-weight: 800; flex: 0 0 auto; font-variant-numeric: tabular-nums; }
 
   .s-section { margin: 16px 0 6px; font-size: 12px; font-weight: 800; color: var(--muted-2); letter-spacing: 0.02em; }
@@ -600,6 +604,17 @@ const FIXED_BASE = [
   { id: 'namuda', name: '모임 회비', note: '매월 1일', base: 5000 },
 ];
 
+/* 토스 고정지출 계좌 자동이체·요금납부 세팅 (2026-12-11 16:54·16:58 준호님 확인 · 24건 중 14건)
+   data.json 의 fixedAutoPay.ids 가 있으면 그것을 먼저 쓴다(계좌번호는 공개 저장소에 쓰지 않는다). */
+const AUTO_PAY_FALLBACK = ['shop_rent', 'home_rent', 'shop_elec', 'family_fund', 'taekwondo', 'home_elec', 'kt_junho', 'nh_life', 'skt_home', 'claude_me', 'samsung_ins', 'pickle_plus', 'kids_phone', 'namuda'];
+function autoPayData() {
+  const r = remoteData && remoteData.fixedAutoPay;
+  if (r && Array.isArray(r.ids) && r.ids.length) return r;
+  return { label: '토스 고정지출', asOf: '12/11 16:58', ids: AUTO_PAY_FALLBACK, balance: 1950000,
+           savingsDebit: { name: '주택청약', amount: 50000, day: 15 } };
+}
+function isAutoPay(id) { return autoPayData().ids.indexOf(id) >= 0; }
+
 const SEASONS = [
   { id: 'winter_odd', label: '겨울·홀수달' },
   { id: 'winter_even', label: '겨울·짝수달' },
@@ -607,7 +622,7 @@ const SEASONS = [
   { id: 'summer', label: '여름' },
 ];
 
-let remoteData = { updatedAt: '', cycleLabel: '', syncedLogs: { junho: [], family: [], wife: [] }, fixedPaidIds: [] };
+let remoteData = { updatedAt: '', cycleLabel: '', syncedLogs: { junho: [], family: [], wife: [] }, fixedPaidIds: [], fixedAutoPay: null };
 let currentSeason = 'winter_odd';
 let seasonFromRemoteApplied = false;
 let refreshAt = Date.now() + REFRESH_MS;
@@ -767,7 +782,8 @@ function renderTiles() {
   const ft = fixedTotal();
   const paid = fixedPaidCount();
   set('tvFixed', fmtK(fixedRemain()));
-  set('tsFixed', `통장 ${manwon(FIXED_DEPOSIT)} 입금 · ${paid}/${FIXED_BASE.length}건`);
+  const apCount = FIXED_BASE.filter(it => isAutoPay(it.id)).length;
+  set('tsFixed', `납부 ${paid}/${FIXED_BASE.length}건 · 자동이체 ${apCount}건`);
   document.getElementById('tbFixed').style.width = Math.round(paid / FIXED_BASE.length * 100) + '%';
 
   // 5) 선저축 · 투자
@@ -908,17 +924,22 @@ function renderSheet() {
   } else if (sheetId === 'fixed') {
     const paid = fixedPaidCount();
     const remain = fixedRemain();
+    const ap = autoPayData();
+    const apCount = FIXED_BASE.filter(it => isAutoPay(it.id)).length;
+    const apRest = FIXED_BASE.length - apCount;
     title = `고정비 ${FIXED_BASE.length}건`;
     html = `
-      <div class="s-big small num">${paid} / ${FIXED_BASE.length}건 완료</div>
-      <div class="s-sub">남은 고정비 ${fmtK(remain)} · 이번 달 실고정비 ${fmtK(fixedBudget())}</div>
+      <div class="s-big small num">${paid} / ${FIXED_BASE.length}건 납부 완료</div>
+      <div class="s-sub">자동이체 ${apCount}건 · 미등록 ${apRest}건 · 남은 고정비 ${fmtK(remain)}</div>
+      <div class="s-kv" style="min-height:44px"><span class="k">자동이체 계좌</span><span class="v">${escapeHtml(ap.label || '토스 고정지출')}</span></div>
+      <div class="s-kv" style="min-height:44px"><span class="k">계좌 잔액 <span style="font-size:11px;color:var(--muted-2)">${escapeHtml(ap.asOf || '')} 기준</span></span><span class="v num">${ap.balance != null ? fmt(ap.balance) : '—'}</span></div>
       <div class="s-kv" style="min-height:44px"><span class="k">통장에 입금</span><span class="v num">${fmt(FIXED_DEPOSIT)}</span></div>
       <div class="s-kv" style="min-height:44px"><span class="k">계절·변동 여유</span><span class="v num">${fmt(FIXED_DEPOSIT - fixedBudget())}</span></div>
       <div class="s-bar"><i style="width:${Math.round(paid / FIXED_BASE.length * 100)}%;background:var(--green)"></i></div>
       <div class="s-chips">
         ${SEASONS.map(s => `<button class="chip${s.id === currentSeason ? ' active' : ''}" type="button" onclick="setSeason('${s.id}')">${s.label}</button>`).join('')}
       </div>
-      <div class="s-list-head"><strong>납부 체크</strong><span>터치해서 체크</span></div>
+      <div class="s-list-head"><strong>납부 체크</strong><span>자동이체는 계좌에서 자동 출금</span></div>
       <div>
         ${FIXED_BASE.map(it => {
           const isPaid = isFixedPaid(it.id);
@@ -927,12 +948,13 @@ function renderSheet() {
             <div class="chk">${isPaid ? '✓' : ''}</div>
             <div class="info">
               <div class="nm">${it.name}</div>
-              <div class="meta">${it.note}</div>
+              <div class="meta">${isAutoPay(it.id) ? '<span class="ap">자동이체</span>' : ''}${it.note}</div>
             </div>
             <div class="amt num">${fmt(amt)}</div>
           </div>`;
         }).join('')}
       </div>
+      <div class="s-note">자동이체 ${apCount}건은 ${escapeHtml(ap.label || '토스 고정지출')}에서 자동 출금되고, 나머지 ${apRest}건은 아직 등록 전입니다.${ap.savingsDebit ? ` ${ap.savingsDebit.name} ${fmt(ap.savingsDebit.amount)}도 매월 ${ap.savingsDebit.day}일 이 계좌에서 빠져나갑니다.` : ''}</div>
     `;
   } else if (sheetId === 'save') {
     const sv = saveTotal();

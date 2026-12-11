@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-11 06:55",
+ "updatedAt": "2026-12-11 17:01",
  "cycleLabel": "2026년 12월 사이클",
  "salary": 6769000,
  "season": "winter_odd",
@@ -137,5 +137,32 @@
   "shop_rent",
   "home_rent",
   "namuda"
- ]
+ ],
+ "fixedAutoPay": {
+  "label": "토스 고정지출 계좌",
+  "asOf": "12/11 16:58",
+  "balance": 1950000,
+  "ids": [
+   "shop_rent",
+   "home_rent",
+   "shop_elec",
+   "family_fund",
+   "taekwondo",
+   "home_elec",
+   "kt_junho",
+   "nh_life",
+   "skt_home",
+   "claude_me",
+   "samsung_ins",
+   "pickle_plus",
+   "kids_phone",
+   "namuda"
+  ],
+  "savingsDebit": {
+   "name": "주택청약",
+   "amount": 50000,
+   "day": 15
+  },
+  "note": "고정비 24건 중 14건 자동이체·요금납부 등록 완료(태권도·가게 전기세 포함). 나머지 10건은 미등록. 계좌 잔액은 12/11 16:58 기준."
+ }
 }
