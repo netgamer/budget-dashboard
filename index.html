@@ -456,7 +456,7 @@
       <div class="tile-main">
         <div class="tile-title">고정비 통장</div>
         <div class="tile-value num" id="tvFixed">2,740,000원</div>
-        <div class="tile-sub" id="tsFixed">통장 300만 입금 · 납부 4/25건 · 자동이체 15건</div>
+        <div class="tile-sub" id="tsFixed">통장 300만 입금 · 납부 5/26건 · 자동이체 16건</div>
         <div class="tile-bar"><i id="tbFixed" style="width:0%;background:var(--green)"></i></div>
       </div>
     </button>
@@ -599,16 +599,16 @@ const FIXED_BASE = [
   { id: 'skt_home', name: '집 인터넷 (SKT)', note: '매월 15일경', base: 34100 },
   { id: 'claude_me', name: '개인 AI 구독', note: '월 고정', base: 30000 },
   { id: 'suno_pro', name: 'Suno Pro', note: '월 16,000원 · 모임카드 정기결제', base: 16000 },
-  { id: 'netflix', name: '넷플릭스', note: '월 13,500원 · 카카오페이머니 결제 → 고정지출 계좌로 변경 필요', base: 13500 },
+  { id: 'netflix', name: '넷플릭스', note: '월 13,500원 · 토스 고정지출 체크카드 정기결제', base: 13500 },
   { id: 'samsung_ins', name: '삼성화재 장기보험 (2건)', note: '매월 23일경', base: 12509 },
   { id: 'pickle_plus', name: '피클플러스 (2계정)', note: '월 고정', base: 11400 },
   { id: 'kids_phone', name: '키즈폰 (알뜰폰)', note: '매월 21일경', base: 5890 },
   { id: 'namuda', name: '모임 회비', note: '매월 1일', base: 5000 },
 ];
 
-/* 토스 고정지출 계좌 자동이체·요금납부 세팅 (2026-12-11 16:54·16:58·21:55 준호님 확인 · 25건 중 15건)
+/* 토스 고정지출 계좌 자동이체·요금납부 세팅 (2026-12-11 16:54·16:58·21:55 준호님 확인 · 26건 중 16건 · 넷플릭스 12/13 체크카드 변경)
    data.json 의 fixedAutoPay.ids 가 있으면 그것을 먼저 쓴다(계좌번호는 공개 저장소에 쓰지 않는다). */
-const AUTO_PAY_FALLBACK = ['shop_rent', 'home_rent', 'shop_elec', 'family_fund', 'taekwondo', 'home_elec', 'kt_junho', 'nh_life', 'skt_home', 'claude_me', 'suno_pro', 'samsung_ins', 'pickle_plus', 'kids_phone', 'namuda'];
+const AUTO_PAY_FALLBACK = ['shop_rent', 'home_rent', 'shop_elec', 'family_fund', 'taekwondo', 'home_elec', 'kt_junho', 'nh_life', 'skt_home', 'claude_me', 'suno_pro', 'netflix', 'samsung_ins', 'pickle_plus', 'kids_phone', 'namuda'];
 function autoPayData() {
   const r = remoteData && remoteData.fixedAutoPay;
   if (r && Array.isArray(r.ids) && r.ids.length) return r;
