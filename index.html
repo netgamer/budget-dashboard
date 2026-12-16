@@ -585,7 +585,6 @@ const FIXED_BASE = [
   { id: 'taekwondo', name: '태권도 교육비', note: '월 고정', base: 140000 },
   { id: 'nunnopli', name: '눈높이 (대교)', note: '월 고정', base: 129000 },
   { id: 'activity_fee', name: '자녀 특별활동비', note: '3개월 400,000원 · 월 133,333원 적립', base: 133333 },
-  { id: 'care_class', name: '성임이 돌봄교실', note: '월 187,000원 · 고정지출 모임통장에서 김지현님께 이체', base: 187000 },
   { id: 'daycare', name: '하임이 옥계어린이집 (기본)', note: '월 고정 · 행사·식비 변동 별도', base: 69000 },
   { id: 'milk', name: '연세우유 (관악)', note: '매월 납부', base: 36000 },
   { id: 'nh_life', name: '농협생명 보험', note: '매월 25일경', base: 101680 },
@@ -958,6 +957,7 @@ function renderSheet() {
         }).join('')}
       </div>
       <div class="s-note">자동이체 ${apCount}건은 ${escapeHtml(ap.label || '토스 고정지출')}에서 자동 출금되고, 나머지 ${apRest}건은 아직 등록 전입니다.${ap.savingsDebit ? ` ${ap.savingsDebit.name} ${fmt(ap.savingsDebit.amount)}도 매월 ${ap.savingsDebit.day}일 이 계좌에서 빠져나갑니다.` : ''}</div>
+      <div class="s-note">성임이 돌봄교실 ${fmt(187000)}은 매월이 아니라 <b>3개월에 한 번(분기)</b> 나가는 교육비라 이 목록에 넣지 않습니다 — 위의 계절·변동 여유분(월 약 24만 원)에서 3개월마다 김지현님께 이체되고, 12/15 08:02 출금분은 이번 달 지출에만 반영했습니다.</div>
     `;
   } else if (sheetId === 'save') {
     const sv = saveTotal();
