@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21 21:35",
+  "updatedAt": "2026-12-22 21:35",
   "cycleLabel": "2026년 12월 사이클",
   "salary": 6769000,
   "season": "winter_odd",
@@ -307,6 +307,30 @@
         "memo": "대박집",
         "date": "12/21 12:15",
         "synced": true
+      },
+      {
+        "amount": 1600,
+        "memo": "코레일유통 수원역",
+        "date": "12/22 08:04",
+        "synced": true
+      },
+      {
+        "amount": 11705,
+        "memo": "양은이네 수원역점 (N빵 본인분 · 원결제 48,940 · 동료정산 37,235 반영)",
+        "date": "12/22 12:21",
+        "synced": true
+      },
+      {
+        "amount": 12778,
+        "memo": "사회적협동조합플러스 (페이스페이 · 사업자통장 결제)",
+        "date": "12/22 14:58",
+        "synced": true
+      },
+      {
+        "amount": 3000,
+        "memo": "짱코인노래연습장 수원역점",
+        "date": "12/22 16:33",
+        "synced": true
       }
     ],
     "family": [
@@ -483,6 +507,12 @@
         "memo": "전준수 명품 청기와 감자탕 (페이스페이 · 포인트 148원 · 주말 가족공금 이동)",
         "date": "12/20 18:46",
         "synced": true
+      },
+      {
+        "amount": 27000,
+        "memo": "(주)우아한형제들",
+        "date": "12/22 17:46",
+        "synced": true
       }
     ],
     "wife": []
@@ -496,12 +526,13 @@
     "skt_home",
     "claude_me",
     "pickle_plus",
-    "kids_phone"
+    "kids_phone",
+    "milk"
   ],
   "fixedAutoPay": {
     "label": "토스 고정지출 계좌",
-    "asOf": "2026-12-21 19:12",
-    "balance": 1363690,
+    "asOf": "2026-12-22 10:24",
+    "balance": 1321690,
     "ids": [
       "shop_rent",
       "home_rent",
