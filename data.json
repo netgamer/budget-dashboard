@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25 21:35",
+  "updatedAt": "2026-12-26 21:37",
   "cycleLabel": "2026년 12월 사이클",
   "salary": 6769000,
   "season": "winter_odd",
@@ -614,6 +614,66 @@
         "amount": 20400,
         "memo": "주식회사 우아한형제들 (가족공금 카드)",
         "date": "12/25 21:03",
+        "synced": true
+      },
+      {
+        "amount": 12942,
+        "memo": "GS25 인천대장점 (페이스페이 2천 할인 · 사업자 9912 대납)",
+        "date": "12/26 08:05",
+        "synced": true
+      },
+      {
+        "amount": 1235,
+        "memo": "GS25 인천대장점 (페이스페이 · 포인트 65원 · 사업자 9912 대납)",
+        "date": "12/26 08:07",
+        "synced": true
+      },
+      {
+        "amount": 2300,
+        "memo": "데이롱 카페 송도랜드마크시티점",
+        "date": "12/26 08:09",
+        "synced": true
+      },
+      {
+        "amount": 5000,
+        "memo": "지에스25 인천대장점",
+        "date": "12/26 13:35",
+        "synced": true
+      },
+      {
+        "amount": 4400,
+        "memo": "아이스짱",
+        "date": "12/26 13:39",
+        "synced": true
+      },
+      {
+        "amount": 3000,
+        "memo": "(주)아틀란티스코리아",
+        "date": "12/26 18:40",
+        "synced": true
+      },
+      {
+        "amount": 6100,
+        "memo": "카카오_택시9 (신한 9966 대납)",
+        "date": "12/26 19:47",
+        "synced": true
+      },
+      {
+        "amount": 900,
+        "memo": "카카오_택시9 (신한 9966 대납)",
+        "date": "12/26 19:47",
+        "synced": true
+      },
+      {
+        "amount": 51000,
+        "memo": "목구멍 송도점",
+        "date": "12/26 20:33",
+        "synced": true
+      },
+      {
+        "amount": 6700,
+        "memo": "이마트24 송도스위트점",
+        "date": "12/26 20:39",
         "synced": true
       }
     ],
