@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29 21:33",
+  "updatedAt": "2026-12-30 21:38",
   "cycleLabel": "2026년 12월 사이클",
   "salary": 6769000,
   "season": "winter_odd",
@@ -433,6 +433,36 @@
         "memo": "사회적협동조합플러스경기수원부설 (페이스페이 1,060원 할인 · 사업자 9912 대납)",
         "date": "12/29 15:38",
         "synced": true
+      },
+      {
+        "amount": 1600,
+        "memo": "코레일유통 수원역",
+        "date": "12/30 08:52",
+        "synced": true
+      },
+      {
+        "amount": 19000,
+        "memo": "명옥반점",
+        "date": "12/30 12:09",
+        "synced": true
+      },
+      {
+        "amount": 69800,
+        "memo": "현방오백소갈비살수원화서점",
+        "date": "12/30 19:26",
+        "synced": true
+      },
+      {
+        "amount": 2400,
+        "memo": "GS25 화서오거리점",
+        "date": "12/30 19:29",
+        "synced": true
+      },
+      {
+        "amount": 31600,
+        "memo": "유메오뎅 수원역점 (페이스페이·대납)",
+        "date": "12/30 21:26",
+        "synced": true
       }
     ],
     "family": [
@@ -758,6 +788,12 @@
         "amount": 5000,
         "memo": "사라",
         "date": "12/27 18:38",
+        "synced": true
+      },
+      {
+        "amount": 31500,
+        "memo": "배달의민족 (우아한형제들)",
+        "date": "12/30 19:58",
         "synced": true
       }
     ],
