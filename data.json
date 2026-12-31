@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30 21:38",
+  "updatedAt": "2026-12-31 21:35",
   "cycleLabel": "2026년 12월 사이클",
   "salary": 6769000,
   "season": "winter_odd",
@@ -463,6 +463,18 @@
         "memo": "유메오뎅 수원역점 (페이스페이·대납)",
         "date": "12/30 21:26",
         "synced": true
+      },
+      {
+        "amount": 1600,
+        "memo": "코레일유통 수원역",
+        "date": "12/31 07:30",
+        "synced": true
+      },
+      {
+        "amount": 18000,
+        "memo": "북수원갈비",
+        "date": "12/31 12:02",
+        "synced": true
       }
     ],
     "family": [
@@ -815,12 +827,13 @@
     "family_fund",
     "nunnopli",
     "shop_elec",
-    "nh_life"
+    "nh_life",
+    "nhis"
   ],
   "fixedAutoPay": {
     "label": "토스 고정지출 계좌",
-    "asOf": "2026-12-28 19:35",
-    "balance": 206044,
+    "asOf": "2026-12-31 19:58",
+    "balance": 170844,
     "ids": [
       "shop_rent",
       "home_rent",
